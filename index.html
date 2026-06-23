@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matemática – Ano 9 · 2º Trimestre</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;color:#1a1a1a;background:#f9f8f6;min-height:100vh;padding:2rem 1rem}
+.page{max-width:680px;margin:0 auto;background:#fff;border-radius:16px;padding:2rem;box-shadow:0 2px 16px rgba(0,0,0,0.07)}
+h1{font-size:22px;font-weight:500;margin-bottom:4px}
+.subtitle{font-size:14px;color:#666;margin-bottom:2rem}
+.unit-tag{display:inline-block;font-size:12px;background:#EEEDFE;color:#3C3489;border-radius:6px;padding:3px 10px;margin-bottom:1.5rem;font-weight:500}
+.section{margin-bottom:2rem}
+.sec-title{font-size:18px;font-weight:500;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.sec-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.concept-card{background:#f5f4f2;border-radius:12px;padding:1rem 1.25rem;margin-bottom:12px;border:0.5px solid #e0ddd8}
+.concept-card h3{font-size:15px;font-weight:500;margin-bottom:6px}
+.concept-card p{font-size:14px;color:#555;line-height:1.6;margin-bottom:6px}
+.rule-list{list-style:none;padding:0}
+.rule-list li{font-size:14px;color:#555;padding:4px 0 4px 18px;position:relative;line-height:1.5}
+.rule-list li::before{content:"→";position:absolute;left:0;color:#7F77DD}
+.highlight{background:#E6F1FB;color:#0C447C;border-radius:4px;padding:1px 5px;font-family:monospace;font-size:13px}
+.highlight-ok{background:#EAF3DE;color:#27500A;border-radius:4px;padding:1px 5px;font-family:monospace;font-size:13px}
+.solver{background:#fff;border:0.5px solid #ccc;border-radius:12px;padding:1.25rem;margin-top:12px}
+.solver h3{font-size:14px;font-weight:500;margin-bottom:12px;color:#555}
+.step{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:14px}
+.step-num{width:22px;height:22px;border-radius:50%;background:#EEEDFE;color:#534AB7;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;margin-top:1px}
+.step-text{line-height:1.6;color:#1a1a1a}
+.step-text .eq{font-family:monospace;font-size:13px;background:#f5f4f2;border-radius:4px;padding:2px 6px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{font-size:13px;padding:5px 12px;border-radius:6px;border:0.5px solid #bbb;background:transparent;cursor:pointer;color:#555;transition:all .15s}
+.tab.active{background:#EEEDFE;color:#534AB7;border-color:#AFA9EC}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.number-line{position:relative;height:40px;margin:1rem 0}
+.nl-track{position:absolute;top:50%;left:8px;right:8px;height:2px;background:#ddd;transform:translateY(-50%)}
+.alert{display:flex;gap:8px;align-items:flex-start;padding:10px 14px;border-radius:8px;font-size:13px;margin-top:8px}
+.alert-warn{background:#FAEEDA;color:#633806;border-left:3px solid #EF9F27}
+.alert-info{background:#E6F1FB;color:#0C447C;border-left:3px solid #378ADD}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+.sq-root-card{background:#fff;border:0.5px solid #ddd;border-radius:8px;padding:12px;text-align:center}
+.sq-root-card .big{font-size:22px;font-family:monospace;color:#534AB7;font-weight:500}
+.sq-root-card .label{font-size:12px;color:#888;margin-top:4px}
+.scale-demo{background:#f5f4f2;border-radius:8px;padding:12px;margin-top:8px}
+.scale-bar-wrap{display:flex;align-items:center;gap:8px;margin-top:6px}
+.scale-bar{height:12px;border-radius:4px;background:#7F77DD;min-width:4px}
+.scale-bar-small{height:8px;border-radius:4px;background:#5DCAA5;min-width:2px}
+.bar-label{font-size:12px;color:#888;min-width:70px}
+.divider{border:none;border-top:0.5px solid #e0ddd8;margin:1.5rem 0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Matemática – Ano 9</h1>
+<p class="subtitle">Guia do 2º Trimestre — explicado de forma simples</p>
+<span class="unit-tag">U6 · Linear Equations · Square Roots · Scale Diagrams</span>
+
+<!-- EQUAÇÕES -->
+<div class="section">
+  <div class="sec-title">
+    <div class="sec-icon" style="background:#EEEDFE">🟰</div>
+    Resolvendo equações
+  </div>
+  <div class="concept-card">
+    <h3>O que é uma equação?</h3>
+    <p>É uma afirmação que diz: <em>dois lados são iguais</em>. Você precisa descobrir o valor da variável que torna isso verdade.</p>
+    <ul class="rule-list">
+      <li>Some ou subtraia o mesmo valor dos dois lados</li>
+      <li>Multiplique ou divida os dois lados pelo mesmo número (≠ 0)</li>
+      <li>Objetivo: isolar a variável de um lado só</li>
+    </ul>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('eq','a',this)">–3x – 0.7 = –7</button>
+    <button class="tab" onclick="switchTab('eq','b',this)">26/x = 3.5</button>
+    <button class="tab" onclick="switchTab('eq','c',this)">r/3 + 5.4 = –3.2</button>
+    <button class="tab" onclick="switchTab('eq','d',this)">2.4w – 5.6 = 3.7 + 1.9w</button>
+  </div>
+
+  <div id="eq-a" class="tab-content active solver">
+    <h3>Resolva: −3x − 0.7 = −7</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Some 0.7 nos dois lados: <span class="eq">−3x = −7 + 0.7 = −6.3</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Divida os dois lados por −3: <span class="eq">x = −6.3 ÷ −3</span></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text"><span class="highlight-ok">x = 2.1</span> ✓</div></div>
+    <div class="alert alert-info">Verificação: −3(2.1) − 0.7 = −6.3 − 0.7 = −7 ✓</div>
+  </div>
+  <div id="eq-b" class="tab-content solver">
+    <h3>Resolva: 26/x = 5 − 1.5 = 3.5</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Simplifique o lado direito: <span class="eq">26/x = 3.5</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Multiplique os dois lados por x: <span class="eq">26 = 3.5x</span></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text">Divida por 3.5: <span class="highlight-ok">x = 26 ÷ 3.5 ≈ 7.43</span></div></div>
+  </div>
+  <div id="eq-c" class="tab-content solver">
+    <h3>Resolva: r/3 + 5.4 = −3.2</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Subtraia 5.4 dos dois lados: <span class="eq">r/3 = −3.2 − 5.4 = −8.6</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Multiplique os dois lados por 3: <span class="highlight-ok">r = −8.6 × 3 = −25.8</span></div></div>
+  </div>
+  <div id="eq-d" class="tab-content solver">
+    <h3>Resolva: 2.4w − 5.6 = 3.7 + 1.9w</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Mova os w para um lado: <span class="eq">2.4w − 1.9w = 3.7 + 5.6</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Simplifique: <span class="eq">0.5w = 9.3</span></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text">Divida por 0.5: <span class="highlight-ok">w = 18.6</span></div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- DESIGUALDADES -->
+<div class="section">
+  <div class="sec-title">
+    <div class="sec-icon" style="background:#E1F5EE">≤</div>
+    Desigualdades
+  </div>
+  <div class="concept-card">
+    <h3>Como é diferente de uma equação?</h3>
+    <p>Em vez de = , você tem <strong>&lt; &gt; ≤ ≥</strong>. A resposta é um intervalo, não um valor único.</p>
+    <div class="alert alert-warn" style="margin-top:8px">
+      <strong>⚠ Regra especial:</strong> quando você multiplica ou divide os dois lados por um número negativo, o sinal de desigualdade <em>inverte</em>!<br>Exemplo: −2x &gt; 6 → x &lt; −3
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('ineq','a',this)">5 − t &gt; 3</button>
+    <button class="tab" onclick="switchTab('ineq','b',this)">−5(t−6) ≥ 11−12t</button>
+    <button class="tab" onclick="switchTab('ineq','c',this)">m/7 + 7 ≤ 1/3 − 2m</button>
+  </div>
+
+  <div id="ineq-a" class="tab-content active solver">
+    <h3>Resolva: 5 − t &gt; 3</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Subtraia 5 dos dois lados: <span class="eq">−t &gt; 3 − 5 = −2</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Divida por −1 (sinal inverte!): <span class="highlight-ok">t &lt; 2</span></div></div>
+    <div style="margin-top:10px;font-size:13px;color:#888">Na reta numérica: círculo aberto em 2, seta para a esquerda</div>
+    <div class="number-line">
+      <div class="nl-track"></div>
+      <div style="position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;transform:translateY(-50%);padding:0 8px">
+        <span style="font-size:10px;color:#888">0</span>
+        <span style="font-size:10px;color:#888">1</span>
+        <span style="font-size:10px;color:#534AB7;font-weight:500">2</span>
+        <span style="font-size:10px;color:#888">3</span>
+        <span style="font-size:10px;color:#888">4</span>
+      </div>
+      <div style="position:absolute;top:50%;left:calc(50% - 2px);width:10px;height:10px;border-radius:50%;border:2px solid #534AB7;background:transparent;transform:translate(-50%,-50%)"></div>
+      <div style="position:absolute;top:50%;right:calc(50%);left:8px;height:3px;background:#7F77DD;transform:translateY(-50%);opacity:0.5"></div>
+    </div>
+  </div>
+  <div id="ineq-b" class="tab-content solver">
+    <h3>Resolva: −5(t − 6) ≥ 11 − 12t</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Expanda: <span class="eq">−5t + 30 ≥ 11 − 12t</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Some 12t dos dois lados: <span class="eq">7t + 30 ≥ 11</span></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text">Subtraia 30: <span class="eq">7t ≥ −19</span></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text">Divida por 7 (positivo, sinal mantém): <span class="highlight-ok">t ≥ −19/7 ≈ −2.71</span></div></div>
+  </div>
+  <div id="ineq-c" class="tab-content solver">
+    <h3>Resolva: m/7 + 7 ≤ 1/3 − 2m</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Some 2m dos dois lados: <span class="eq">m/7 + 2m + 7 ≤ 1/3</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">Combine m: <span class="eq">15m/7 ≤ 1/3 − 7</span></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-text">Lado direito: <span class="eq">1/3 − 21/3 = −20/3</span></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-text">Multiplique por 7/15: <span class="highlight-ok">m ≤ −28/9 ≈ −3.11</span></div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- RAÍZES -->
+<div class="section">
+  <div class="sec-title">
+    <div class="sec-icon" style="background:#EAF3DE">√</div>
+    Raízes quadradas
+  </div>
+  <div class="concept-card">
+    <h3>Quadrado perfeito vs. não-perfeito</h3>
+    <p>Um número é <strong>quadrado perfeito</strong> se sua raiz quadrada é exata (racional). Se não for, use benchmarks para aproximar.</p>
+    <ul class="rule-list">
+      <li>√(144/25) = 12/5 = 2.4 — perfeito!</li>
+      <li>√(143/25) ≈ √(144/25) = 2.4 — aproximado com benchmark</li>
+    </ul>
+  </div>
+  <div class="grid2">
+    <div class="sq-root-card"><div class="big">12/5</div><div class="label">√(144/25)</div></div>
+    <div class="sq-root-card"><div class="big">15/8</div><div class="label">√(225/64)</div></div>
+    <div class="sq-root-card"><div class="big">14/9</div><div class="label">√(196/81)</div></div>
+    <div class="sq-root-card"><div class="big">0.17</div><div class="label">√0.0289</div></div>
+    <div class="sq-root-card"><div class="big">1.3</div><div class="label">√1.69</div></div>
+    <div class="sq-root-card"><div class="big">2.1</div><div class="label">√4.41</div></div>
+  </div>
+  <div class="solver" style="margin-top:12px">
+    <h3>Como usar benchmarks (ex.: √33.8)</h3>
+    <div class="step"><div class="step-num">1</div><div class="step-text">Encontre quadrados perfeitos perto: <span class="eq">√25 = 5</span> e <span class="eq">√36 = 6</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-text">33.8 está bem perto de 36, então √33.8 ≈ <span class="highlight-ok">5.8</span></div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ESCALA -->
+<div class="section">
+  <div class="sec-title">
+    <div class="sec-icon" style="background:#FAECE7">📐</div>
+    Diagramas de escala
+  </div>
+  <div class="concept-card">
+    <h3>Fator de escala</h3>
+    <p>Fator de escala = <span class="highlight">comprimento no diagrama ÷ comprimento real</span></p>
+    <ul class="rule-list">
+      <li>Fator &gt; 1 → ampliação (fica maior)</li>
+      <li>Fator &lt; 1 → redução (fica menor)</li>
+    </ul>
+  </div>
+  <div class="solver">
+    <h3>Exemplos do exercício 8</h3>
+    <div style="font-size:13px;color:#888;margin-bottom:10px">Real × fator = tamanho no diagrama</div>
+    <div class="scale-demo">
+      <div style="font-size:13px;font-weight:500">a) Mesa: 75 cm × 1/3</div>
+      <div class="scale-bar-wrap"><span class="bar-label">Real: 75 cm</span><div class="scale-bar" style="width:150px"></div></div>
+      <div class="scale-bar-wrap"><span class="bar-label">Diagrama:</span><div class="scale-bar-small" style="width:50px"></div><span style="font-size:13px;color:#27500A;font-weight:500">25 cm</span></div>
+    </div>
+    <div class="scale-demo" style="margin-top:8px">
+      <div style="font-size:13px;font-weight:500">b) Roda de bicicleta: 60 cm × 3/50</div>
+      <div class="scale-bar-wrap"><span class="bar-label">Real: 60 cm</span><div class="scale-bar" style="width:120px"></div></div>
+      <div class="scale-bar-wrap"><span class="bar-label">Diagrama:</span><div class="scale-bar-small" style="width:7px"></div><span style="font-size:13px;color:#27500A;font-weight:500">3.6 cm</span></div>
+    </div>
+    <div class="scale-demo" style="margin-top:8px"><div style="font-size:13px;font-weight:500">c) Prancha: 200 cm × 0.05</div><div class="scale-bar-wrap"><span class="bar-label">Diagrama:</span><span style="font-size:13px;color:#27500A;font-weight:500">10 cm</span></div></div>
+    <div class="scale-demo" style="margin-top:8px"><div style="font-size:13px;font-weight:500">d) Barco: 8 m = 800 cm × 0.02</div><div class="scale-bar-wrap"><span class="bar-label">Diagrama:</span><span style="font-size:13px;color:#27500A;font-weight:500">16 cm</span></div></div>
+    <div class="scale-demo" style="margin-top:8px"><div style="font-size:13px;font-weight:500">e) Cânion: 12 km = 1 200 000 cm × 0.00004</div><div class="scale-bar-wrap"><span class="bar-label">Diagrama:</span><span style="font-size:13px;color:#27500A;font-weight:500">48 cm</span></div></div>
+  </div>
+  <div class="solver" style="margin-top:12px">
+    <h3>Exercício 9 — Boeing 747</h3>
+    <div class="step"><div class="step-num">a</div><div class="step-text">Fator = 28 cm ÷ 7000 cm = <span class="highlight-ok">1/250 = 0.004</span></div></div>
+    <div class="step"><div class="step-num">b</div><div class="step-text">Envergadura real = 24 cm ÷ 0.004 = <span class="highlight-ok">6000 cm = 60 m</span></div></div>
+    <div class="step"><div class="step-num">c</div><div class="step-text">Cauda real = 7.6 cm ÷ 0.004 = <span class="highlight-ok">1900 cm = 19 m</span></div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CATERING -->
+<div class="section">
+  <div class="sec-title">
+    <div class="sec-icon" style="background:#FBEAF0">🍽</div>
+    Problema do catering (Q2)
+  </div>
+  <div class="solver">
+    <h3>Tina vs. Norman — quantas refeições igualam o custo?</h3>
+    <div class="step"><div class="step-num">a</div><div class="step-text">Seja n = número de refeições<br><span class="eq">100 + 15n = 25 + 20n</span></div></div>
+    <div class="step"><div class="step-num">b</div><div class="step-text">Subtraia 20n: <span class="eq">100 − 5n = 25</span><br>Subtraia 100: <span class="eq">−5n = −75</span><br>Divida por −5: <span class="highlight-ok">n = 15 refeições</span></div></div>
+    <div class="alert alert-info">Verificação: Tina = 100 + 15(15) = $325 · Norman = 25 + 20(15) = $325 ✓</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function switchTab(group, key, btn) {
+  document.querySelectorAll('[id^="'+group+'-"]').forEach(el => el.classList.remove('active'));
+  document.getElementById(group+'-'+key).classList.add('active');
+  btn.closest('.section').querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
